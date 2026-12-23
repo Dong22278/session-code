@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,10 +52,10 @@
 </head>
 <body>
   <div class="card">
-    <h2>✅ Hoàn Thành Nhiệm Vụ</h2>
-    <p id="desc">Sao chép mã bên dưới và dán vào nút <b>Nhập Mã Session</b> trên Discord:</p>
-    <div class="code" id="code">Đang tải...</div>
-    <button id="copyBtn" onclick="copyCode()" style="display:none;">📋 Copy Mã</button>
+    <h2>✅ Task Completed</h2>
+    <p id="desc">Copy the code below and paste it into the <b>Enter Session Code</b> button on Discord:</p>
+    <div class="code" id="code">Loading...</div>
+    <button id="copyBtn" onclick="copyCode()" style="display:none;">📋 Copy Code</button>
     <p class="hint" id="status"></p>
   </div>
 
@@ -66,15 +66,15 @@
     if (session) {
       document.getElementById('code').innerText = session;
       document.getElementById('copyBtn').style.display = 'inline-block';
-      document.getElementById('status').innerText = 'Hiệu lực trong 30 phút.';
+      document.getElementById('status').innerText = 'Valid for 30 minutes.';
     } else {
-      document.getElementById('desc').innerText = 'Không tìm thấy mã session hợp lệ.';
+      document.getElementById('desc').innerText = 'No valid session code found. Please open the link from Discord again!';
       document.getElementById('code').style.display = 'none';
     }
 
     function copyCode() {
       navigator.clipboard.writeText(session);
-      document.getElementById('status').innerText = '✅ Đã copy! Hãy quay lại Discord và dán mã.';
+      document.getElementById('status').innerText = '✅ Copied! Return to Discord and paste your code.';
     }
   </script>
 </body>
